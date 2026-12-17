@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DashboardHeader } from "@/components/dashboard-header";
 import { useEffect, useMemo, useState } from "react";
 import {
   collection,
@@ -366,14 +367,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-gray-100 px-4 py-8 text-gray-900 sm:px-8">
       <div className="mx-auto max-w-5xl">
-        <header className="mb-8">
-          <h1 className="text-4xl font-bold tracking-tight">
-            SellMate Dashboard
-          </h1>
-          <p className="mt-2 text-gray-600">
-            Fleet-wide machine operations and performance.
-          </p>
-        </header>
+        <DashboardHeader active="Fleet" />
 
         {loading ? (
           <div className="rounded-xl border border-gray-200 bg-white p-8 text-center text-gray-600 shadow-sm">

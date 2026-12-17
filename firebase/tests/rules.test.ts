@@ -223,3 +223,20 @@ test("rules-disabled writes still succeed while clients cannot read the new lock
   await assertFails(getDoc(doc(client, "checkout_sessions/cs_admin")));
   await assertFails(getDoc(doc(client, "stripe_event_receipts/ev_admin")));
 });
+
+test("leads require the server API for anonymous and signed-in clients", async () => {
+  for (const rules of [r0, r0a]) {
+    const path = "rental_inquiries/56c70cf3-840d-43cd-9cae-414b1289ea1a";
+    await rules.withSecurityRulesDisabled(async (context) => {
+      await setDoc(doc(context.firestore(), path), { status: "New" });
+    });
+    for (const db of [
+      rules.unauthenticatedContext().firestore(),
+      rules.authenticatedContext("founder-local").firestore(),
+    ]) {
+      await assertFails(getDoc(doc(db, path)));
+      await assertFails(getDocs(collection(db, "rental_inquiries")));
+      await assertFails(setDoc(doc(db, path), { status: "Replied" }));
+    }
+  }
+});
